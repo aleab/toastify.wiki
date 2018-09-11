@@ -1,5 +1,3 @@
-# Toastify Broadcaster
-
 Since version 1.10.13, Toastify can optionally broadcast Spotify's events on your system using a local WebSocket server.
 If the feature is enabled in the settings, Toastify will create a local server on the default port `41348` and listen for WebSocket connections on `/ws/toastify`.
 
