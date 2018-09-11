@@ -56,8 +56,10 @@ const Toastify = (function() {
             ws.onmessage = function(e) {
                 if (typeof e.data === typeof String())
                     interpretMessage(self, e.data);
-                else
-                    console.log(`Non-string message received:\n  ${JSON.stringify(e.data)}`);
+                else {
+                    let json = JSON.stringify(e.data);
+                    console.log(`Non-string message received:\n  ${json}`);
+                }
             };
             _(this).webSocket = ws;
         }
