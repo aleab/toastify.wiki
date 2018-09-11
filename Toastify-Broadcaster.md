@@ -3,6 +3,7 @@ If the feature is enabled in the settings, Toastify will create a local server o
 
 Whenever a Spotify event happens, Toastify will redirect it to every connected client on the WebSocket. Here is the full list of event messages sent by the local server:
 
+* After a successful connection to the server: `HELLO`
 * When the current song changes: `CURRENT-SONG {JSON-serialized song}` (see [JsonSong](https://github.com/aleab/toastify/blob/master/Toastify/src/Core/Broadcaster/JsonSong.cs))
 * When the play state changes: `PLAY-STATE {"playing": [true|false]}`
 
@@ -25,7 +26,7 @@ const Toastify = (function() {
         _(this).port = port > 1023 ? port : 41348;
 
         _(this).dispatchers = {};
-        _(this).dispatchers[Toastify.Events.pongreceived] = [];
+        _(this).dispatchers[Toastify.Events.hello] = [];
         _(this).dispatchers[Toastify.Events.currentsongreceived] = [];
         _(this).dispatchers[Toastify.Events.playstatechanged] = [];
 
@@ -119,6 +120,11 @@ const Toastify = (function() {
             if (match) {
                 let eventName;
                 switch (match[1]) {
+                    case "HELLO":
+                        eventname = Toastify.Events.hello;
+                        dispatch(toastify, eventName);
+                        break;
+
                     case "CURRENT-SONG":
                         eventName = Toastify.Events.currentsongreceived;
                         dispatch(toastify, eventName, JSON.parse(match[2]));
@@ -150,6 +156,7 @@ const Toastify = (function() {
 }());
 
 let Events = {
+    get hello() { return "hello"; },
     get currentsongreceived() { return "currentsongreceived"; },
     get playstatechanged() { return "playstatechanged"; }
 };
