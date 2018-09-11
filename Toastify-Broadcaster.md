@@ -30,7 +30,12 @@ const Toastify = (function() {
         _(this).dispatchers[Toastify.Events.playstatechanged] = [];
 
         // Define properties
-        Object.defineProperty(this, "wsUrl", { get: () => `${WS_SCHEME}://${WS_HOST}:${_(this).port}/${WS_PATH}` });
+        Object.defineProperty(this, "wsUrl", {
+            get: () => {
+                let port = _(this).port;
+                return `${WS_SCHEME}://${WS_HOST}:${port}/${WS_PATH}`;
+            }
+        });
     }
 
     // PUBLIC FUNCTIONS
@@ -44,7 +49,8 @@ const Toastify = (function() {
             ws = new WebSocket(this.wsUrl);
             ws.onopen = function(e) { log("Connection opened!"); };
             ws.onclose = function(e) {
-                log(`Connection closed with code: ${e.code} (${WebSocket.getCloseEventDescription(e.code)})`);
+                let reason = WebSocket.getCloseEventDescription(e.code);
+                log(`Connection closed with code: ${e.code} (${reason})`);
             };
             ws.onerror = function(e) {};
             ws.onmessage = function(e) {
@@ -109,13 +115,16 @@ const Toastify = (function() {
             const regex = /^([^\s]+)(?: (.+))?$/;
             const match = message.match(regex);
             if (match) {
+                let eventName;
                 switch (match[1]) {
                     case "CURRENT-SONG":
-                        dispatch(toastify, Toastify.Events.currentsongreceived, JSON.parse(match[2]));
+                        eventName = Toastify.Events.currentsongreceived;
+                        dispatch(toastify, eventName, JSON.parse(match[2]));
                         break;
 
                     case "PLAY-STATE":
-                        dispatch(toastify, Toastify.Events.playstatechanged, JSON.parse(match[2]));
+                        eventName = Toastify.Events.playstatechanged;
+                        dispatch(toastify, eventName, JSON.parse(match[2]));
                         break;
 
                     default:
