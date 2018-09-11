@@ -188,6 +188,7 @@ const WebSocketCloseEvent = {
 #### Usage
 ```Javascript
 let toastify = new Toastify();
+toastify.on(Toastify.Events.hello, () => { /* Do something */ });
 toastify.on(Toastify.Events.currentsongreceived, (song) => log("Spotify song:", song));
 toastify.on(Toastify.Events.playstatechanged, (state) => log("Spotify state:", state));
 toastify.openConnection();
