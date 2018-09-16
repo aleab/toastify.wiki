@@ -8,7 +8,8 @@ Whenever a Spotify event happens, Toastify will redirect it to every connected c
 * `PLAY-STATE {"playing": [true|false]}`
 
 ## Example of a client Javascript app
-The following code has been successfully used in my audio visualizer for [Wallpaper Engine](https://store.steampowered.com/app/431960/Wallpaper_Engine/). Link to the wallpaper [here](https://steamcommunity.com/sharedfiles/filedetails/?id=1505740507).
+The following code has been successfully used in my audio visualizer for [Wallpaper Engine](https://store.steampowered.com/app/431960/Wallpaper_Engine/).  
+Link to the wallpaper [here](https://steamcommunity.com/sharedfiles/filedetails/?id=1505740507).
 
 The **Toastify** object handles the WebSocket connection:
 ```Javascript
