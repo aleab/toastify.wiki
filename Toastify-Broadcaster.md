@@ -4,7 +4,7 @@ If the feature is enabled in the settings (*Advanced* tab), Toastify will create
 Whenever a Spotify event happens, Toastify will redirect it to every connected client on the WebSocket. Here is the full list of event messages sent by the local server:
 
 * `HELLO {JSON-serialized GreetingsObject}` (see [JsonGreetingsObject](https://github.com/aleab/toastify/blob/master/Toastify/src/Core/Broadcaster/JsonGreetingsObject.cs))
-* `CURRENT-SONG {JSON-serialized song}` (see [JsonSong](https://github.com/aleab/toastify/blob/master/Toastify/src/Core/Broadcaster/JsonSong.cs))
+* `CURRENT-TRACK {JSON-serialized track}` (see [JsonTrack](https://github.com/aleab/toastify/blob/master/Toastify/src/Core/Broadcaster/JsonTrack.cs))
 * `PLAY-STATE {"playing": [true|false]}`
 
 ## Example of a client Javascript app
@@ -30,7 +30,7 @@ const Toastify = (function() {
 
         _(this).dispatchers = {};
         _(this).dispatchers[Toastify.Events.hello] = [];
-        _(this).dispatchers[Toastify.Events.currentsongreceived] = [];
+        _(this).dispatchers[Toastify.Events.currenttrackreceived] = [];
         _(this).dispatchers[Toastify.Events.playstatechanged] = [];
 
         // Define properties
@@ -128,8 +128,8 @@ const Toastify = (function() {
                         dispatch(toastify, eventName, JSON.parse(match[2]));
                         break;
 
-                    case "CURRENT-SONG":
-                        eventName = Toastify.Events.currentsongreceived;
+                    case "CURRENT-TRACK":
+                        eventName = Toastify.Events.currenttrackreceived;
                         dispatch(toastify, eventName, JSON.parse(match[2]));
                         break;
 
@@ -160,7 +160,7 @@ const Toastify = (function() {
 
 let Events = {
     get hello() { return "hello"; },
-    get currentsongreceived() { return "currentsongreceived"; },
+    get currenttrackreceived() { return "currenttrackreceived"; },
     get playstatechanged() { return "playstatechanged"; }
 };
 Object.defineProperty(Toastify, "Events", { get: () => Events });
@@ -192,7 +192,7 @@ const WebSocketCloseEvent = {
 ```Javascript
 let toastify = new Toastify();
 toastify.on(Toastify.Events.hello, (obj) => console.log("Server said HELLO! Current Spotify state:", obj));
-toastify.on(Toastify.Events.currentsongreceived, (song) => console.log("Spotify song:", song));
+toastify.on(Toastify.Events.currenttrackreceived, (track) => console.log("Spotify track:", track));
 toastify.on(Toastify.Events.playstatechanged, (state) => console.log("Spotify state:", state));
 toastify.openConnection();
 ```
